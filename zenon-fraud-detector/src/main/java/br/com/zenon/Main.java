@@ -1,17 +1,26 @@
 package br.com.zenon;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import java.math.BigDecimal;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+public class Main {
+    void main(){
+        var t1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9838.64"),
+                new TransactionCustomer("C1231006815", new BigDecimal("170136.0"), new BigDecimal("160296.36")),
+                new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0")),
+                false, false);
+
+        var t2 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("1864.28"),
+                new TransactionCustomer("C1666544295", new BigDecimal("21249.0"), new BigDecimal("19384.72")),
+                new TransactionCustomer("M2044282225", new BigDecimal("0.0"), new BigDecimal("0.0")),
+                false, false);
+
+        var t3 = new Transaction(1, TransactionType.TRANSFER, new BigDecimal("181.0"),
+                new TransactionCustomer("C1305486145", new BigDecimal("181.0"), new BigDecimal("0.0")),
+                new TransactionCustomer("C553264065", new BigDecimal("0.0"), new BigDecimal("0.0")),
+                true, false);
+
+        IO.println(t1);
+        IO.println(t2);
+        IO.println(t3);
     }
 }
